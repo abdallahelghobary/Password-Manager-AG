@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELGHOBARY.AG — Password Manager</title>
+  <meta name="description" content="ELGHOBARY.AG — Your private, encrypted local password vault. AES-256-GCM encryption, zero cloud, zero tracking.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- AUTH SCREEN (shown on load) -->
+<div id="auth-screen" style="display:flex"></div>
+
+<!-- APP BAR -->
+<header id="appbar" style="display:none">
+  <button class="icon-btn" id="hamburger-btn" aria-label="Menu">☰</button>
+  <span class="brand">ELGHOBARY.AG</span>
+  <div class="spacer"></div>
+  <div class="appbar-search">
+    <span class="ico">🔍</span>
+    <input id="appbar-search-in" type="search" placeholder="Search passwords…" aria-label="Search passwords">
+  </div>
+  <div class="appbar-actions">
+    <button class="icon-btn" id="appbar-lock-btn" title="Lock Vault" aria-label="Lock Vault">🔒</button>
+    <button class="icon-btn" id="appbar-settings-btn" title="Settings" aria-label="Settings">⚙️</button>
+  </div>
+</header>
+
+<!-- MAIN BODY -->
+<div id="main-body" style="display:none">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard" aria-label="Dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="all-passwords" aria-label="All Passwords">
+        <span class="nav-icon">🔐</span> All Passwords
+      </button>
+      <button class="nav-item" data-page="social-media" aria-label="Social Media">
+        <span class="nav-icon">📱</span> Social Media
+      </button>
+      <button class="nav-item" data-page="favorites" aria-label="Favorites">
+        <span class="nav-icon">⭐</span> Favorites
+      </button>
+      <button class="nav-item" data-page="generator" aria-label="Password Generator">
+        <span class="nav-icon">⚡</span> Password Generator
+      </button>
+      <button class="nav-item" data-page="settings" aria-label="Settings">
+        <span class="nav-icon">⚙️</span> Settings
+      </button>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="vault-status">
+        <div class="vault-dot"></div>
+        <span>Vault Unlocked</span>
+      </div>
+      <button class="btn btn-secondary btn-sm btn-full" id="sidebar-lock-btn">🔒 Lock Vault</button>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <main id="content" aria-live="polite"></main>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- SCRIPTS (order matters) -->
+<script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore-compat.js"></script>
+
+<script src="js/crypto.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/firebase-service.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
